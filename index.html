@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BIRA | Швейна фурнітура</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="BIRA головна">
+        <span class="brand-mark">BIRA</span>
+        <span class="brand-subtitle">швейна фурнітура</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" aria-label="Головне меню">
+        <a class="nav-link active" href="#home" data-nav-link>
+          <span class="nav-icon">⌂</span>
+          Головна
+        </a>
+        <a class="nav-link" href="#catalog" data-nav-link>
+          <span class="nav-icon">▦</span>
+          Товари і послуги
+        </a>
+        <a class="nav-link" href="#about" data-nav-link>
+          <span class="nav-icon">○</span>
+          Про нас
+        </a>
+        <a class="nav-link" href="#contacts" data-nav-link>
+          <span class="nav-icon">☎</span>
+          Контакти
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>© 2026 BIRA. Всі права захищені.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="TikTok">TikTok</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="page-shell">
+      <section class="hero" id="home">
+        <div class="hero-content">
+          <p class="eyebrow">BIRA</p>
+          <h1>Швейна фурнітура</h1>
+          <p class="hero-text">
+            Люверси, кнопки, матриці, пакети та інші товари для вашого виробництва.
+          </p>
+          <a class="primary-button" href="#catalog">Дивитися товари</a>
+        </div>
+      </section>
+
+      <section class="benefits" aria-label="Переваги">
+        <article>
+          <span>✓</span>
+          <div>
+            <h2>Якість</h2>
+            <p>Перевірені матеріали</p>
+          </div>
+        </article>
+        <article>
+          <span>▣</span>
+          <div>
+            <h2>Доставка</h2>
+            <p>Нова пошта та Укрпошта</p>
+          </div>
+        </article>
+        <article>
+          <span>◇</span>
+          <div>
+            <h2>Зв'язок</h2>
+            <p>Телефон, Viber, WhatsApp, Telegram</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="content-section" id="catalog">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Каталог</p>
+            <h2>Товари і послуги</h2>
+          </div>
+          <button class="cart-button" type="button" data-open-cart>
+            Кошик <span data-cart-count>0</span>
+          </button>
+        </div>
+
+        <div class="product-index" id="productIndex" aria-label="Швидкий список товарів"></div>
+        <div class="category-grid" id="categoryGrid"></div>
+        <div class="catalog-list" id="catalogList"></div>
+      </section>
+
+      <section class="content-section muted-section" id="about">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Про нас</p>
+            <h2>BIRA допомагає підібрати фурнітуру для виробництва</h2>
+          </div>
+        </div>
+        <p class="wide-text">
+          Ми працюємо з металевою фурнітурою, матрицями, пресами та товарами для швейних і взуттєвих майстерень.
+          На сайті можна переглянути товари, додати потрібні позиції в кошик і залишити заявку. Адміністратор
+          зв'яжеться з вами для уточнення оплати, доставки та наявності.
+        </p>
+      </section>
+
+      <section class="content-section" id="contacts">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Контакти</p>
+            <h2>Замовлення та консультація</h2>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <article>
+            <h3>Телефон продавця</h3>
+            <p><a href="tel:+380000000000" data-phone-link>+38 (000) 000-00-00</a></p>
+          </article>
+          <article>
+            <h3>Месенджери</h3>
+            <p>Viber, WhatsApp, Telegram за номером продавця</p>
+          </article>
+          <article>
+            <h3>Соцмережі</h3>
+            <p>
+              <a href="#" data-instagram-link>Instagram</a>
+              <span> / </span>
+              <a href="#" data-tiktok-link>TikTok</a>
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="cart-drawer" data-cart-drawer aria-hidden="true">
+      <div class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+        <div class="cart-header">
+          <div>
+            <p class="section-kicker">Ваше замовлення</p>
+            <h2 id="cartTitle">Кошик</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-cart aria-label="Закрити кошик">×</button>
+        </div>
+
+        <div class="cart-items" data-cart-items></div>
+        <div class="cart-empty" data-cart-empty>Кошик поки порожній.</div>
+
+        <div class="cart-total">
+          <span>Разом</span>
+          <strong data-cart-total>0 грн</strong>
+        </div>
+
+        <form class="order-form" id="orderForm">
+          <h3>Оформити замовлення</h3>
+
+          <label>
+            Ваше ім'я
+            <input type="text" name="customer_name" required />
+          </label>
+
+          <label>
+            Телефон
+            <input type="tel" name="customer_phone" required />
+          </label>
+
+          <label>
+            Email
+            <input type="email" name="customer_email" />
+          </label>
+
+          <label>
+            Коментар
+            <textarea name="comment" rows="3"></textarea>
+          </label>
+
+          <fieldset>
+            <legend>Доставка</legend>
+            <label class="radio-line">
+              <input type="radio" name="delivery" value="Нова пошта" checked />
+              Нова пошта
+            </label>
+            <label class="radio-line">
+              <input type="radio" name="delivery" value="Укрпошта" />
+              Укрпошта
+            </label>
+          </fieldset>
+
+          <label>
+            <span data-branch-label>Номер відділення</span>
+            <input type="text" name="delivery_branch" required />
+          </label>
+
+          <label>
+            Місто, вулиця, будинок
+            <input type="text" name="address" required />
+          </label>
+
+          <p class="payment-note">
+            Оплата здійснюється на карту після підтвердження замовлення адміністратором.
+          </p>
+
+          <button class="primary-button full-width" type="submit">Надіслати</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="success-modal" data-success-modal aria-hidden="true">
+      <div class="success-card" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+        <button class="icon-button" type="button" data-close-success aria-label="Закрити повідомлення">×</button>
+        <p class="success-mark">✓</p>
+        <h2 id="successTitle">Дякуємо! Замовлення прийнято</h2>
+        <p>
+          Адміністратор зв'яжеться з вами найближчим часом щодо оплати на карту,
+          наявності товару та доставки.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
